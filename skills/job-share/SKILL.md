@@ -125,10 +125,18 @@ description: 从飞书表格/多维表格提取指定日期发布的岗位，逐
 
 ## 移植 / 安装
 
-本仓库 `https://github.com/JarsirLiu/skills.git` 克隆到 OpenCode 用户级目录即可自动发现：
+本仓库的技能在 `skills/<skill-id>/`。OpenCode 只扫描 skills 根目录下的一级子目录，所以不要把技能再套进分类目录。
 
-```bash
-git clone https://github.com/JarsirLiu/skills.git ~/.config/opencode/skills
+Windows（仓库在 `D:\apps\skills`）：
+
+```cmd
+mklink /J "%USERPROFILE%\.config\opencode\skills" "D:\apps\skills\skills"
 ```
 
-也可把 `job-share/` 目录单独复制到任意项目的 `.agents/skills/` 或 `.opencode/skills/`。
+POSIX：
+
+```bash
+ln -s /path/to/skills/skills ~/.config/opencode/skills
+```
+
+也可把 `skills/job-share/` 目录单独复制到任意项目的 `.agents/skills/` 或 `.opencode/skills/`。
